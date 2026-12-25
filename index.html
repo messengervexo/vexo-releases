@@ -29,16 +29,30 @@
       try { localStorage.setItem('vexo-theme', choice); } catch {}
       apply();
     };
-    const message = document.getElementById('message');
-    const form = message.form;
-    const hints = ['Какой функции вам не хватает?', 'Что вы делали и что пошло не так? Укажите версию Vexo и Android.', 'Что вы хотите узнать о Vexo?'];
-    function update() {
-      document.getElementById('count').textContent = message.value.length;
-      message.setCustomValidity(message.value && !message.value.trim() ? 'Введите текст отзыва' : '');
-      message.placeholder = hints[Array.from(form.elements.namedItem('title')).findIndex(input => input.checked)];
-    }
-    form.addEventListener('input', update);
-    update();
+    const menu = document.getElementById('menu');
+    const summary = menu.querySelector('summary');
+    document.addEventListener('click', event => {
+      if (!menu.contains(event.target) || event.target.closest('a')) menu.open = false;
+    });
+    document.addEventListener('focusin', event => {
+      if (!menu.contains(event.target)) menu.open = false;
+    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        summary.focus();
+      }
+    });
+    document.getElementById('copy-address').onclick = async () => {
+      const address = document.getElementById('recipient');
+      const status = document.getElementById('copy-status');
+      try {
+        await navigator.clipboard.writeText(address.textContent);
+        status.textContent = 'Адрес скопирован';
+      } catch {
+        status.textContent = 'Выделите и скопируйте адрес вручную.';
+      }
+    };
   });
 })();
 </script>
@@ -56,7 +70,7 @@ a:hover{color:var(--violet)}
 .brand{font-size:29px;font-weight:800;letter-spacing:-1.5px;gap:9px}
 .brand img{width:39px}
 nav{gap:30px;font-size:15px}
-nav a:last-child{border:1px solid #d8d6e6;border-radius:30px;padding:9px 16px}
+nav>.github{border:1px solid #d8d6e6;border-radius:30px;padding:9px 16px}
 svg{display:block;flex-shrink:0}
 .hero{display:grid;grid-template-columns:1.08fr 1fr;background:#efebff;border-radius:40px;overflow:hidden;isolation:isolate;position:relative}
 .copy{padding:clamp(38px,5vw,74px) 0 clamp(38px,5vw,74px) clamp(32px,5vw,72px);z-index:2}
@@ -108,7 +122,7 @@ details a{display:inline;color:#5628cc}
 footer{border-top:1px solid var(--line);padding:24px 0 36px;color:#655e76;font-size:14px;gap:12px}
 @media(max-width:900px){.music{left:0}.phone{transform:rotate(8deg) scale(.9);transform-origin:top}.copy p{font-size:17px}.star{left:1%;font-size:48px}}
 @media(max-width:740px){
-header{padding:16px 0}.brand{font-size:25px}.brand img{width:34px}nav a:first-child{display:none}nav a:last-child{padding:7px 12px;font-size:14px}
+header{padding:16px 0}.brand{font-size:25px}.brand img{width:34px}nav>a:first-child{display:none}nav>.github{padding:7px 12px;font-size:14px}
 .hero{display:block;border-radius:28px}.copy{text-align:center;padding:34px 15px 0}.meta,.download{justify-content:center;margin-inline:auto}
 h1{font-size:clamp(36px,9.5vw,58px);margin:16px 0}h1 span{display:block}.copy p{margin:auto;font-size:16px;max-width:335px}
 .download{margin-top:23px;min-height:56px;width:min(100%,310px);font-size:18px;padding:12px}.info{font-size:13px}
@@ -132,7 +146,7 @@ code:not([hidden]){color:var(--ink);background:var(--soft)}
 [data-theme=dark] .bars i{background:#686280}
 [data-theme=dark] .bars i:nth-child(-n+13){background:#bd9cff}
 nav{gap:22px}
-nav a:last-child{border-color:var(--line);background:var(--panel)}
+nav>.github{border-color:var(--line);background:var(--panel)}
 button,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 #theme{background:var(--panel);border:1px solid var(--line);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;padding:0}
@@ -144,21 +158,12 @@ button{cursor:pointer}
 #feedback h2{margin-bottom:8px}
 #feedback p{font-size:16px}
 #feedback .notice,.counter{font-size:14px;color:var(--muted)}
-fieldset{border:0;display:flex;gap:7px;flex-wrap:wrap;padding:0;margin:18px 0;min-width:0}
-fieldset label{position:relative;cursor:pointer}
-fieldset input{position:absolute;opacity:0}
-fieldset span{display:block;padding:8px 13px;border:1px solid var(--line);border-radius:20px;font-size:15px;font-weight:600}
-fieldset input:checked+span{color:var(--violet);border-color:currentColor;background:var(--soft)}
-fieldset input:focus-visible+span{outline:3px solid #ef9700}
-textarea{width:100%;min-height:112px;border-radius:15px;padding:14px;resize:vertical;border:1px solid var(--line);background:var(--page);display:block}
-textarea::placeholder{color:var(--muted)}
-.counter{text-align:right;margin:4px 0 10px}
 .submit{margin-top:16px;border:0;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:15px;padding:14px 18px;color:white;font-size:16px;font-weight:650;width:100%}
 .notice a{display:inline;color:var(--violet)}
 #help,#feedback{scroll-margin-top:20px}
 @media(max-width:900px){.support{grid-template-columns:1fr;max-width:690px;margin:36px auto}.support h2{font-size:27px}}
-@media(max-width:740px){nav{gap:12px}.github-label{display:none}nav a:last-child{width:44px;height:44px;padding:0;justify-content:center}.feedback-link{font-size:14px}.support{margin:22px auto 36px;gap:14px}.support section.help{padding-inline:6px}.support h2{font-size:24px}}
-@media(max-width:420px){nav{gap:7px}.brand{font-size:22px;gap:5px}.brand img{width:27px}.feedback-link{font-size:0}.feedback-link:after{content:"Отзыв";font-size:14px}fieldset span{font-size:14px;padding:8px 10px}}
+@media(max-width:740px){nav{gap:12px}.github-label{display:none}nav>.github{width:44px;height:44px;padding:0;justify-content:center}.support{margin:22px auto 36px;gap:14px}.support section.help{padding-inline:6px}.support h2{font-size:24px}}
+@media(max-width:420px){nav{gap:7px}.brand{font-size:22px;gap:5px}.brand img{width:27px}}
 @media(prefers-reduced-motion:no-preference){
 html{scroll-behavior:smooth}
 body,.hero,textarea,#theme,nav a,#feedback,.submit{transition:background-color .28s,color .28s,border-color .28s,box-shadow .28s}
@@ -178,17 +183,47 @@ body,.hero,textarea,#theme,nav a,#feedback,.submit{transition:background-color .
 details[open] p{animation:enter .22s ease-out}
 }
 @media(prefers-reduced-motion:reduce){.download{transition:none}.download:hover{transform:none}}
+header{position:relative;z-index:5}
+nav{gap:12px}
+nav>a[href="#help"]{margin-right:10px}
+.menu{position:relative;border:none}
+.menu summary,#copy-address{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);background:var(--panel);padding:0;border-radius:50%}
+.menu summary:after{display:none}
+.menu summary:hover,.menu[open] summary,#copy-address:hover{color:var(--violet);border-color:currentColor}
+.menu-links{position:absolute;right:0;top:calc(100% + 10px);min-width:min(265px,88vw);padding:8px;border:1px solid var(--line);background:var(--panel);border-radius:20px;box-shadow:0 12px 45px #16103928;max-height:70vh;overflow:auto}
+.menu-links a{display:flex;align-items:center;min-height:45px;padding:10px 14px;border-radius:12px;color:var(--ink);font-size:15px}
+.menu-links a:hover,.menu-links a:focus-visible{background:var(--soft);color:var(--violet)}
+.menu-links .contact-mail{color:var(--violet);background:var(--soft);margin-top:4px}
+#feedback a.submit:hover{color:white}
+#feedback .gmail{justify-content:center;margin-top:10px;min-height:50px;border-radius:15px;border:1px solid var(--line);font-size:15px;padding:8px 12px;text-align:center}
+#feedback .gmail:hover{background:var(--soft)}
+.address{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:16px 0 12px}
+#recipient{overflow-wrap:anywhere;user-select:all;font-weight:600}
+#copy-address{flex-shrink:0}
+#copy-status:not(:empty){margin:0 0 12px;color:var(--violet)}
+@media(max-width:420px){nav{gap:6px}.menu-links{min-width:min(250px,90vw)}}
+@media(prefers-reduced-motion:no-preference){.menu[open] .menu-links{animation:enter .18s ease-out}}
 </style>
 </head>
 <body>
 <header><div class="brand"><img src="vexo.png" alt="">Vexo</div>
 <nav><a href="#help">Как установить</a>
-<a class="feedback-link" href="#feedback">Обратная связь</a>
 <button id="theme" type="button" aria-label="Сменить тему">
 <svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
 <svg class="sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
 </button>
-<a aria-label="Релизы на GitHub" href="https://github.com/messengervexo/vexo-releases/releases/latest" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="github-label">GitHub</span></a></nav></header>
+<a class="github" aria-label="Релизы на GitHub" href="https://github.com/messengervexo/vexo-releases/releases/latest" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="github-label">GitHub</span></a>
+<details class="menu" id="menu">
+<summary aria-label="Меню" title="Меню"><svg aria-hidden="true" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></summary>
+<div class="menu-links">
+<a href="#help">Как установить</a>
+<a href="https://github.com/messengervexo/vexo-releases/releases/latest" target="_blank" rel="noopener noreferrer">Релизы на GitHub</a>
+<a class="contact-mail" data-mail href="mailto:messengervexo@gmail.com?subject=Vexo%20%E2%80%94%20%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C">Обратная связь</a>
+<a class="gmail" data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=messengervexo%40gmail.com&amp;su=Vexo%20%E2%80%94%20%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C" target="_blank" rel="noopener noreferrer">Gmail в браузере</a>
+<a href="#feedback">Адрес для писем</a>
+</div>
+</details>
+</nav></header>
 <main>
 <section class="hero">
 <div class="copy">
@@ -222,18 +257,14 @@ details[open] p{animation:enter .22s ease-out}
 </section>
 <section id="feedback" aria-labelledby="feedback-title">
 <h2 id="feedback-title">Обратная связь</h2>
-<p>Что стоит изменить в Vexo?</p>
-<form action="https://github.com/messengervexo/vexo-releases/issues/new" method="get" target="_blank" rel="noopener noreferrer">
-<fieldset aria-label="Тема сообщения">
-<label><input type="radio" name="title" value="Идея для Vexo" checked><span>Идея</span></label>
-<label><input type="radio" name="title" value="Ошибка в Vexo"><span>Ошибка</span></label>
-<label><input type="radio" name="title" value="Вопрос о Vexo"><span>Вопрос</span></label>
-</fieldset>
-<textarea name="body" id="message" rows="4" maxlength="600" required aria-label="Текст отзыва" aria-describedby="notice" placeholder="Какой функции вам не хватает?"></textarea>
-<div class="counter"><span id="count">0</span> / 600</div>
-<p class="notice" id="notice">На GitHub откроется черновик. Для публикации нужен аккаунт GitHub. <strong>Отзыв будет публичным.</strong> Не указывайте личные данные.</p>
-<button class="submit" type="submit">Продолжить на GitHub</button>
-</form>
+<p>Напишите нам об ошибке, предложите идею или отправьте жалобу. Письмо увидит команда Vexo.</p>
+<a class="submit" data-mail href="mailto:messengervexo@gmail.com?subject=Vexo%20%E2%80%94%20%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C">
+<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="2" y="4" width="20" height="16" rx="4"/><path d="m3 6 9 7 9-7"/></svg>Написать письмо</a>
+<a class="gmail" data-gmail href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=messengervexo%40gmail.com&amp;su=Vexo%20%E2%80%94%20%D0%9E%D0%B1%D1%80%D0%B0%D1%82%D0%BD%D0%B0%D1%8F%20%D1%81%D0%B2%D1%8F%D0%B7%D1%8C" target="_blank" rel="noopener noreferrer">Открыть Gmail в браузере</a>
+<div class="address"><span id="recipient">messengervexo@gmail.com</span>
+<button type="button" id="copy-address" title="Скопировать адрес" aria-label="Скопировать адрес"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" fill="none"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg></button></div>
+<p id="copy-status" role="status"></p>
+<p class="notice">Письмо отправится, когда вы нажмёте «Отправить» в своей почте. Не указывайте пароли и коды входа.</p>
 </section>
 </div>
 </main>
