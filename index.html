@@ -67,7 +67,7 @@ summary::-webkit-details-marker{display:none}
 summary:after{content:"+";font-size:28px;color:var(--violet);line-height:1;font-weight:400}
 details[open] summary:after{content:"−"}
 details p{font-size:16px;padding:0 25px 22px 0}
-code{display:block;background:#eeebfa;border-radius:10px;overflow-wrap:anywhere;padding:14px;margin-top:12px;color:#3c287e;user-select:all}
+code:not([hidden]){display:block;background:#eeebfa;border-radius:10px;overflow-wrap:anywhere;padding:14px;margin-top:12px;color:#3c287e;user-select:all}
 details a{display:inline;color:#5628cc}
 footer{border-top:1px solid var(--line);padding:24px 0 36px;color:#655e76;font-size:14px;gap:12px}
 @media(max-width:900px){.music{left:0}.phone{transform:rotate(8deg) scale(.9);transform-origin:top}.copy p{font-size:17px}.star{left:1%;font-size:48px}}
@@ -90,8 +90,8 @@ section.help{margin:38px 6px 46px}h2{font-size:26px}summary{font-size:16px;paddi
 <div class="meta"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M1 18a11 11 0 0 1 5.5-9.5L4.6 5a.7.7 0 1 1 1.2-.7l2 3.6a11.5 11.5 0 0 1 8.4 0l2-3.6a.7.7 0 1 1 1.2.7l-1.9 3.5A11 11 0 0 1 23 18Z"/><circle cx="7" cy="13" r="1.1" fill="white"/><circle cx="17" cy="13" r="1.1" fill="white"/></svg>Android 7.0 и новее</div>
 <h1>Vexo<br><span>для Android</span></h1>
 <p>Переписывайтесь с друзьями, созванивайтесь и делитесь музыкой прямо в чате.</p>
-<a class="download" href="https://github.com/messengervexo/vexo-releases/releases/download/2.1.4/Vexo-2.1.4.apk" download="Vexo-2.1.4.apk"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Скачать APK</a>
-<div class="info">Версия 2.1.4 &nbsp;·&nbsp; 104,9 МБ &nbsp;·&nbsp; Сборка 214</div>
+<a class="download" href="https://github.com/messengervexo/vexo-releases/releases/latest"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><span id="action">Открыть релиз</span></a>
+<div class="info" aria-live="polite">Последняя версия на GitHub</div>
 </div>
 <div class="art" aria-hidden="true">
 <div class="orb"></div><div class="star">✦</div><div class="star small">✦</div>
@@ -110,11 +110,85 @@ section.help{margin:38px 6px 46px}h2{font-size:26px}summary{font-size:16px;paddi
 </div>
 </section>
 <section class="help" id="help"><h2>Установка и обновления</h2>
-<details><summary>Как установить Vexo на телефон?</summary><p>Нажмите «Скачать APK». Когда загрузка завершится, откройте Vexo-2.1.4.apk из папки «Загрузки» и нажмите «Установить». Если Android попросит разрешение на установку из браузера, проверьте источник файла перед подтверждением.</p></details>
-<details><summary>Как обновить приложение?</summary><p>В Vexo 2.1.4 откройте «Настройки» и выберите «Обновления Vexo». Также можно скачать последнюю версию со <a href="https://github.com/messengervexo/vexo-releases/releases/latest">страницы релизов на GitHub</a> и установить её поверх текущей.</p></details>
-<details><summary>Как проверить скачанный файл?</summary><p>Сравните SHA-256 вашего APK с контрольной суммой версии 2.1.4. Если значения различаются, не устанавливайте файл.<code>3d0c6cfccb7e76d3523cc2e193d83f5b4983db6f4b777d58a6156cd005690dac</code></p></details>
+<details><summary>Как установить Vexo на телефон?</summary><p>Нажмите «Скачать APK». Когда загрузка завершится, откройте <span id="filename">скачанный APK</span> из папки «Загрузки» и нажмите «Установить». Если Android попросит разрешение на установку из браузера, проверьте источник файла перед подтверждением.</p></details>
+<details><summary>Как обновить приложение?</summary><p>В Vexo откройте «Настройки» и выберите «Обновления Vexo». Также можно скачать последнюю версию со <a href="https://github.com/messengervexo/vexo-releases/releases/latest">страницы релизов на GitHub</a> и установить её поверх текущей.</p></details>
+<details><summary>Как проверить скачанный файл?</summary><p>Сравните SHA-256 вашего APK с контрольной суммой на <a href="https://github.com/messengervexo/vexo-releases/releases/latest">странице релиза</a>. Если значения различаются, не устанавливайте файл.<code id="checksum" hidden></code></p></details>
 </section>
 </main>
 <footer><strong>Vexo · Android</strong><a href="https://github.com/messengervexo/vexo-releases/releases/latest" rel="noopener noreferrer" target="_blank">Релизы на GitHub</a></footer>
+<script>
+(() => {
+  'use strict';
+  const repo = 'messengervexo/vexo-releases';
+  const latest = 'https://github.com/' + repo + '/releases/latest';
+  const button = document.querySelector('.download');
+  const label = document.querySelector('#action');
+  const info = document.querySelector('.info');
+  const filename = document.querySelector('#filename');
+  const checksum = document.querySelector('#checksum');
+  let busy = false;
+  let checkedAt = 0;
+
+  function selectApk(release) {
+    if (release.draft || release.prerelease || !Array.isArray(release.assets)) return null;
+    const tag = String(release.tag_name || '');
+    const version = tag.match(/^v?(\d+(?:\.\d+){1,3})$/i)?.[1];
+    const files = release.assets.filter(file =>
+      file.state === 'uploaded' && Number.isSafeInteger(file.size) && file.size > 0 &&
+      /\.apk$/i.test(file.name) &&
+      file.browser_download_url?.startsWith('https://github.com/' + repo + '/releases/download/') &&
+      /\.apk$/i.test(file.browser_download_url)
+    );
+    const apk = files.find(f => version && f.name.toLowerCase() === 'vexo-' + version + '.apk') ||
+      files.find(f => /universal/i.test(f.name)) ||
+      (files.length === 1 ? files[0] : null);
+    if (!apk) return null;
+    const display = version || apk.name.match(/(\d+(?:\.\d+){1,3})\.apk$/i)?.[1] || tag;
+    return {apk, display};
+  }
+
+  function show(result, fallback) {
+    const apk = result?.apk;
+    button.href = apk ? apk.browser_download_url : latest;
+    label.textContent = apk ? 'Скачать APK' : 'Открыть релиз';
+    filename.textContent = apk ? apk.name : 'скачанный APK';
+    const hash = apk?.digest?.match(/^sha256:([a-f0-9]{64})$/i)?.[1];
+    checksum.hidden = !hash;
+    checksum.textContent = hash || '';
+    if (!apk) {
+      info.textContent = fallback;
+      return;
+    }
+    const size = (apk.size / 1048576).toLocaleString('ru-RU', {
+      minimumFractionDigits: 1, maximumFractionDigits: 1
+    });
+    info.textContent = 'Версия ' + result.display + ' · ' + size + ' МБ';
+  }
+
+  async function refresh() {
+    if (busy || document.hidden || Date.now() - checkedAt < 60000) return;
+    busy = true;
+    checkedAt = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 10000);
+    try {
+      const response = await fetch('https://api.github.com/repos/' + repo + '/releases/latest',
+        {signal: controller.signal, cache: 'no-cache', credentials: 'omit'});
+      if (!response.ok) throw new Error('Release unavailable');
+      show(selectApk(await response.json()), 'Выберите файл на странице релиза');
+    } catch {
+      show(null, 'Проверьте последнюю версию на GitHub');
+    } finally {
+      clearTimeout(timer);
+      busy = false;
+    }
+  }
+
+  refresh();
+  document.addEventListener('visibilitychange', refresh);
+  window.addEventListener('pageshow', refresh);
+  setInterval(refresh, 300000);
+})();
+</script>
 </body>
 </html>
