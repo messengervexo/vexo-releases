@@ -6,6 +6,42 @@
 <title>Скачать Vexo для Android</title>
 <meta name="description" content="Vexo для Android — скачайте APK мессенджера, посмотрите релиз и проверьте контрольную сумму.">
 <link rel="icon" href="vexo.png">
+<script id="appearance">
+(() => {
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  let choice;
+  try { choice = localStorage.getItem('vexo-theme'); } catch {}
+  function apply() {
+    const dark = choice === 'dark' || (choice !== 'light' && system.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    const toggle = document.getElementById('theme');
+    if (!toggle) return;
+    toggle.title = dark ? 'Включить светлую тему' : 'Включить ночную тему';
+    toggle.setAttribute('aria-label', toggle.title);
+  }
+  apply();
+  system.addEventListener?.('change', apply);
+  document.addEventListener('DOMContentLoaded', () => {
+    apply();
+    document.getElementById('theme').onclick = () => {
+      choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      try { localStorage.setItem('vexo-theme', choice); } catch {}
+      apply();
+    };
+    const message = document.getElementById('message');
+    const form = message.form;
+    const hints = ['Какой функции вам не хватает?', 'Что вы делали и что пошло не так? Укажите версию Vexo и Android.', 'Что вы хотите узнать о Vexo?'];
+    function update() {
+      document.getElementById('count').textContent = message.value.length;
+      message.setCustomValidity(message.value && !message.value.trim() ? 'Введите текст отзыва' : '');
+      message.placeholder = hints[Array.from(form.elements.namedItem('title')).findIndex(input => input.checked)];
+    }
+    form.addEventListener('input', update);
+    update();
+  });
+})();
+</script>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#19162c;--violet:#6437ed;--line:#e3e1ef}
@@ -79,11 +115,80 @@ h1{font-size:clamp(36px,9.5vw,58px);margin:16px 0}h1 span{display:block}.copy p{
 .art{min-height:342px;width:min(100%,440px);margin:8px auto 0}.orb{left:-7%;top:15%}.phone{top:12%;transform:rotate(8deg) scale(.74)}
 .music{top:68%;left:4%;transform:rotate(-6deg) scale(.78);transform-origin:left}.star{left:5%;top:19%}
 section.help{margin:38px 6px 46px}h2{font-size:26px}summary{font-size:16px;padding:18px 0}footer{flex-wrap:wrap}}
+/* Appearance and motion */
+:root{color-scheme:light;--page:#faf9fe;--muted:#5c5671;--panel:#fff;--soft:#eeebfa;--button:#6535eb;--wash:linear-gradient(115deg,#efebff 30%,#e6dfff 74%,#ffe2ed);--glow:#a188ff24}
+:root[data-theme=dark]{color-scheme:dark;--page:#0c0b15;--ink:#f5f3ff;--muted:#bdb8d4;--violet:#b99cff;--line:#37324c;--panel:#191728;--soft:#28233e;--button:#7142ec;--wash:radial-gradient(ellipse at 81% 80%,#4c318d,transparent 60%),linear-gradient(120deg,#1d1932,#141226);--glow:#643eee1f}
+body{background:radial-gradient(ellipse at 75% 0,var(--glow),transparent 52%),var(--page)}
+.hero{background:var(--wash);box-shadow:inset 0 0 0 1px var(--line)}
+.meta,details a{color:var(--violet)}
+p,.info,footer{color:var(--muted)}
+code:not([hidden]){color:var(--ink);background:var(--soft)}
+.download,.submit{background:var(--button)}
+.download:hover,.submit:hover{background:#5124da;box-shadow:0 8px 25px #6842f24d}
+[data-theme=dark] .orb{background:radial-gradient(at 30% 15%,#ac85ff,#6746df 35%,#372778 69%,#211948)}
+[data-theme=dark] .orb:before,[data-theme=dark] .orb:after{border-color:#ffffff38}
+[data-theme=dark] .music{background:#2a2640;box-shadow:0 10px 35px #0b062888;border:1px solid #524972}
+[data-theme=dark] .music span{color:#eeeaff}
+[data-theme=dark] .bars i{background:#686280}
+[data-theme=dark] .bars i:nth-child(-n+13){background:#bd9cff}
+nav{gap:22px}
+nav a:last-child{border-color:var(--line);background:var(--panel)}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+#theme{background:var(--panel);border:1px solid var(--line);width:44px;height:44px;display:grid;place-items:center;border-radius:50%;padding:0}
+#theme:hover{color:var(--violet);border-color:currentColor}
+[data-theme=dark] .moon,html:not([data-theme=dark]) .sun{display:none}
+.support{display:grid;grid-template-columns:1.1fr 1fr;align-items:start;gap:clamp(30px,5vw,76px);margin:64px auto}
+.support section.help{margin:0;max-width:100%;min-width:0;padding:14px 0}
+#feedback{padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:28px;background:var(--panel);min-width:0}
+#feedback h2{margin-bottom:8px}
+#feedback p{font-size:16px}
+#feedback .notice,.counter{font-size:14px;color:var(--muted)}
+fieldset{border:0;display:flex;gap:7px;flex-wrap:wrap;padding:0;margin:18px 0;min-width:0}
+fieldset label{position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0}
+fieldset span{display:block;padding:8px 13px;border:1px solid var(--line);border-radius:20px;font-size:15px;font-weight:600}
+fieldset input:checked+span{color:var(--violet);border-color:currentColor;background:var(--soft)}
+fieldset input:focus-visible+span{outline:3px solid #ef9700}
+textarea{width:100%;min-height:112px;border-radius:15px;padding:14px;resize:vertical;border:1px solid var(--line);background:var(--page);display:block}
+textarea::placeholder{color:var(--muted)}
+.counter{text-align:right;margin:4px 0 10px}
+.submit{margin-top:16px;border:0;display:flex;align-items:center;justify-content:center;gap:9px;border-radius:15px;padding:14px 18px;color:white;font-size:16px;font-weight:650;width:100%}
+.notice a{display:inline;color:var(--violet)}
+#help,#feedback{scroll-margin-top:20px}
+@media(max-width:900px){.support{grid-template-columns:1fr;max-width:690px;margin:36px auto}.support h2{font-size:27px}}
+@media(max-width:740px){nav{gap:12px}.github-label{display:none}nav a:last-child{width:44px;height:44px;padding:0;justify-content:center}.feedback-link{font-size:14px}.support{margin:22px auto 36px;gap:14px}.support section.help{padding-inline:6px}.support h2{font-size:24px}}
+@media(max-width:420px){nav{gap:7px}.brand{font-size:22px;gap:5px}.brand img{width:27px}.feedback-link{font-size:0}.feedback-link:after{content:"Отзыв";font-size:14px}fieldset span{font-size:14px;padding:8px 10px}}
+@media(prefers-reduced-motion:no-preference){
+html{scroll-behavior:smooth}
+body,.hero,textarea,#theme,nav a,#feedback,.submit{transition:background-color .28s,color .28s,border-color .28s,box-shadow .28s}
+@keyframes enter{from{opacity:0;translate:0 14px}}
+@keyframes drift{50%{translate:0 -9px}}
+@keyframes twinkle{45%{scale:.72;rotate:24deg}}
+@keyframes pulse{to{transform:scaleY(.34)}}
+@keyframes turn{from{rotate:-35deg;scale:.5;opacity:.35}}
+.copy,.phone{animation:enter .58s ease-out backwards}
+.msg{animation:enter .36s ease-out .4s backwards}
+.msg:nth-child(2){animation-delay:.9s}.msg:nth-child(3){animation-delay:1.45s}.msg:nth-child(4){animation-delay:2s}
+.music{animation:enter .5s .65s backwards,drift 3.2s 1.15s ease-in-out}
+.star{animation:twinkle 2.25s ease-in-out 2}.star.small{animation-delay:.35s}
+.bars i{animation:pulse .45s .8s ease-in-out alternate 8}
+.bars i:nth-child(2n){animation-delay:1.1s}.bars i:nth-child(3n){animation-delay:1.25s}.bars i:nth-child(5n){animation-delay:1.35s}
+#theme svg{animation:turn .3s ease-out}
+details[open] p{animation:enter .22s ease-out}
+}
+@media(prefers-reduced-motion:reduce){.download{transition:none}.download:hover{transform:none}}
 </style>
 </head>
 <body>
 <header><div class="brand"><img src="vexo.png" alt="">Vexo</div>
-<nav><a href="#help">Как установить</a><a href="https://github.com/messengervexo/vexo-releases/releases/latest" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></nav></header>
+<nav><a href="#help">Как установить</a>
+<a class="feedback-link" href="#feedback">Обратная связь</a>
+<button id="theme" type="button" aria-label="Сменить тему">
+<svg class="moon" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/></svg>
+<svg class="sun" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+</button>
+<a aria-label="Релизы на GitHub" href="https://github.com/messengervexo/vexo-releases/releases/latest" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span class="github-label">GitHub</span></a></nav></header>
 <main>
 <section class="hero">
 <div class="copy">
@@ -109,11 +214,28 @@ section.help{margin:38px 6px 46px}h2{font-size:26px}summary{font-size:16px;paddi
 <div class="row music"><div class="play"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor"><path d="M10 6v16l13-8z"/></svg></div><div class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:28px"></i><i style="height:32px"></i><i style="height:17px"></i><i style="height:23px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:19px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:7px"></i><i style="height:14px"></i><i style="height:28px"></i><i style="height:13px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:9px"></i></div><span>0:18</span></div>
 </div>
 </section>
+<div class="support">
 <section class="help" id="help"><h2>Установка и обновления</h2>
 <details><summary>Как установить Vexo на телефон?</summary><p>Нажмите «Скачать APK». Когда загрузка завершится, откройте <span id="filename">скачанный APK</span> из папки «Загрузки» и нажмите «Установить». Если Android попросит разрешение на установку из браузера, проверьте источник файла перед подтверждением.</p></details>
 <details><summary>Как обновить приложение?</summary><p>В Vexo откройте «Настройки» и выберите «Обновления Vexo». Также можно скачать последнюю версию со <a href="https://github.com/messengervexo/vexo-releases/releases/latest">страницы релизов на GitHub</a> и установить её поверх текущей.</p></details>
 <details><summary>Как проверить скачанный файл?</summary><p>Сравните SHA-256 вашего APK с контрольной суммой на <a href="https://github.com/messengervexo/vexo-releases/releases/latest">странице релиза</a>. Если значения различаются, не устанавливайте файл.<code id="checksum" hidden></code></p></details>
 </section>
+<section id="feedback" aria-labelledby="feedback-title">
+<h2 id="feedback-title">Обратная связь</h2>
+<p>Что стоит изменить в Vexo?</p>
+<form action="https://github.com/messengervexo/vexo-releases/issues/new" method="get" target="_blank" rel="noopener noreferrer">
+<fieldset aria-label="Тема сообщения">
+<label><input type="radio" name="title" value="Идея для Vexo" checked><span>Идея</span></label>
+<label><input type="radio" name="title" value="Ошибка в Vexo"><span>Ошибка</span></label>
+<label><input type="radio" name="title" value="Вопрос о Vexo"><span>Вопрос</span></label>
+</fieldset>
+<textarea name="body" id="message" rows="4" maxlength="600" required aria-label="Текст отзыва" aria-describedby="notice" placeholder="Какой функции вам не хватает?"></textarea>
+<div class="counter"><span id="count">0</span> / 600</div>
+<p class="notice" id="notice">На GitHub откроется черновик. Для публикации нужен аккаунт GitHub. <strong>Отзыв будет публичным.</strong> Не указывайте личные данные.</p>
+<button class="submit" type="submit">Продолжить на GitHub</button>
+</form>
+</section>
+</div>
 </main>
 <footer><strong>Vexo · Android</strong><a href="https://github.com/messengervexo/vexo-releases/releases/latest" rel="noopener noreferrer" target="_blank">Релизы на GitHub</a></footer>
 <script>
