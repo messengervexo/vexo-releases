@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Скачать Vexo для Android</title>
+<meta name="description" content="Vexo для Android — скачайте APK мессенджера, посмотрите релиз и проверьте контрольную сумму.">
+<link rel="icon" href="vexo.png">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19162c;--violet:#6437ed;--line:#e3e1ef}
+body{margin:0;font-family:Inter,"Segoe UI",Arial,sans-serif;color:var(--ink);background:#faf9fe;line-height:1.5}
+header,main,footer{width:min(1140px,91%);margin:auto}
+header,footer,.brand,nav,a,.row,.meta,summary{display:flex;align-items:center}
+header,footer,summary{justify-content:space-between}
+header{padding:26px 0}
+a{text-decoration:none;color:inherit;gap:9px;font-weight:600}
+a:hover{color:var(--violet)}
+:focus-visible{outline:3px solid #ef9700;outline-offset:5px}
+.brand{font-size:29px;font-weight:800;letter-spacing:-1.5px;gap:9px}
+.brand img{width:39px}
+nav{gap:30px;font-size:15px}
+nav a:last-child{border:1px solid #d8d6e6;border-radius:30px;padding:9px 16px}
+svg{display:block;flex-shrink:0}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;background:#efebff;border-radius:40px;overflow:hidden;isolation:isolate;position:relative}
+.copy{padding:clamp(38px,5vw,74px) 0 clamp(38px,5vw,74px) clamp(32px,5vw,72px);z-index:2}
+.meta{font-weight:650;font-size:15px;color:#5535b3;gap:9px}
+h1{font-size:clamp(48px,5.72vw,78px);letter-spacing:-.062em;line-height:1.02;margin:24px 0 20px;font-weight:800}
+h1 span{color:var(--violet);white-space:nowrap}
+p{margin:0;color:#57536b;font-size:18px;line-height:1.55}
+.copy p{max-width:400px}
+.download{width:fit-content;min-height:62px;margin:34px 0 14px;padding:14px 30px;font-size:19px;justify-content:center;gap:12px;color:white;background:var(--violet);border-radius:18px;box-shadow:0 9px 23px #5021ce30;transition:.18s}
+.download:hover{color:white;background:#5124da;transform:translateY(-2px)}
+.info{font-size:14px;color:#5d5775}
+.art{position:relative;min-height:518px;display:grid;place-items:center;pointer-events:none}
+.orb{position:absolute;width:114%;aspect-ratio:1;border-radius:50%;background:radial-gradient(at 25% 12%,#b897ff 0,#956bff 29%,#6436ed 66%,#4621b4);top:11%;left:1%}
+.orb:before,.orb:after{content:"";position:absolute;border:1.5px solid #fff6;inset:14%;border-radius:50%}
+.orb:after{inset:6%}
+.star{position:absolute;color:#ffdf72;font-size:67px;line-height:1;top:17%;left:7%;transform:rotate(-13deg)}
+.star.small{font-size:35px;left:auto;right:5%;top:60%;color:white}
+.phone{width:294px;height:570px;position:absolute;top:11%;transform:rotate(9deg);background:linear-gradient(155deg,#211d36,#101020);border:7px solid #151422;box-shadow:0 0 0 2px #77728f,0 0 0 4px #201d32,9px 23px 48px #2a0c7899;overflow:hidden;border-radius:40px;color:white;font-size:14px}
+.top{padding:11px 22px 9px;display:flex;justify-content:space-between;font-size:12px;font-weight:700}
+.top:before{content:"";position:absolute;top:9px;left:calc(50% - 7px);background:#070610;width:14px;height:14px;border-radius:50%}
+.row{gap:10px}
+.contact{padding:5px 13px 11px;background:#211d36;border-bottom:1px solid #ffffff16}
+.avatar{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:linear-gradient(150deg,#ffba81,#eb5e91);font-weight:700}
+.contact b{line-height:1.2;margin-right:auto}
+.contact small{font-size:11px;color:#b5a9ff;display:block;font-weight:500;margin-top:3px}
+.chat{padding:16px 11px}
+.msg{background:#34304c;border-radius:17px 17px 17px 5px;margin-bottom:10px;padding:9px 12px;max-width:87%;width:fit-content;line-height:1.4}
+.msg time{font-size:10px;opacity:.75;float:right;margin:6px 0 0 10px}
+.mine{margin-left:auto;background:#7045ef;border-radius:17px 17px 5px 17px}
+.picture{padding:4px;width:88%;overflow:hidden}
+.picture svg{width:100%;border-radius:14px}
+.picture div{padding:7px 7px 4px}
+.music{position:absolute;top:66%;left:-5%;background:#fff;box-shadow:0 15px 45px #28146b40;padding:12px 15px 12px 12px;border-radius:22px;transform:rotate(-6deg);gap:14px}
+.play{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#ffbb83,#ff74ac 45%,#9d55f4);color:white}
+.bars{display:flex;align-items:center;gap:3px;height:34px}
+.bars i{width:3px;border-radius:3px;background:#c8c1e3}
+.bars i:nth-child(-n+13){background:#7045ef}
+.music span{font-size:13px;color:#635d77}
+section.help{max-width:825px;margin:62px auto 76px}
+h2{font-size:32px;letter-spacing:-1px;margin:0 0 18px}
+details{border-bottom:1px solid var(--line)}
+summary{font-size:18px;font-weight:600;padding:21px 0;cursor:pointer;gap:15px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font-size:28px;color:var(--violet);line-height:1;font-weight:400}
+details[open] summary:after{content:"−"}
+details p{font-size:16px;padding:0 25px 22px 0}
+code{display:block;background:#eeebfa;border-radius:10px;overflow-wrap:anywhere;padding:14px;margin-top:12px;color:#3c287e;user-select:all}
+details a{display:inline;color:#5628cc}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;color:#655e76;font-size:14px;gap:12px}
+@media(max-width:900px){.music{left:0}.phone{transform:rotate(8deg) scale(.9);transform-origin:top}.copy p{font-size:17px}.star{left:1%;font-size:48px}}
+@media(max-width:740px){
+header{padding:16px 0}.brand{font-size:25px}.brand img{width:34px}nav a:first-child{display:none}nav a:last-child{padding:7px 12px;font-size:14px}
+.hero{display:block;border-radius:28px}.copy{text-align:center;padding:34px 15px 0}.meta,.download{justify-content:center;margin-inline:auto}
+h1{font-size:clamp(36px,9.5vw,58px);margin:16px 0}h1 span{display:block}.copy p{margin:auto;font-size:16px;max-width:335px}
+.download{margin-top:23px;min-height:56px;width:min(100%,310px);font-size:18px;padding:12px}.info{font-size:13px}
+.art{min-height:342px;width:min(100%,440px);margin:8px auto 0}.orb{left:-7%;top:15%}.phone{top:12%;transform:rotate(8deg) scale(.74)}
+.music{top:68%;left:4%;transform:rotate(-6deg) scale(.78);transform-origin:left}.star{left:5%;top:19%}
+section.help{margin:38px 6px 46px}h2{font-size:26px}summary{font-size:16px;padding:18px 0}footer{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="brand"><img src="vexo.png" alt="">Vexo</div>
+<nav><a href="#help">Как установить</a><a href="https://github.com/messengervexo/vexo-releases/releases/latest" target="_blank" rel="noopener noreferrer"><svg width="20" height="20" fill="currentColor" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub</a></nav></header>
+<main>
+<section class="hero">
+<div class="copy">
+<div class="meta"><svg width="23" height="23" viewBox="0 0 24 24" fill="currentColor"><path d="M1 18a11 11 0 0 1 5.5-9.5L4.6 5a.7.7 0 1 1 1.2-.7l2 3.6a11.5 11.5 0 0 1 8.4 0l2-3.6a.7.7 0 1 1 1.2.7l-1.9 3.5A11 11 0 0 1 23 18Z"/><circle cx="7" cy="13" r="1.1" fill="white"/><circle cx="17" cy="13" r="1.1" fill="white"/></svg>Android 7.0 и новее</div>
+<h1>Vexo<br><span>для Android</span></h1>
+<p>Переписывайтесь с друзьями, созванивайтесь и делитесь музыкой прямо в чате.</p>
+<a class="download" href="https://github.com/messengervexo/vexo-releases/releases/download/2.1.4/Vexo-2.1.4.apk" download="Vexo-2.1.4.apk"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Скачать APK</a>
+<div class="info">Версия 2.1.4 &nbsp;·&nbsp; 104,9 МБ &nbsp;·&nbsp; Сборка 214</div>
+</div>
+<div class="art" aria-hidden="true">
+<div class="orb"></div><div class="star">✦</div><div class="star small">✦</div>
+<div class="phone">
+<div class="top"><span>18:42</span><span>▴ ◒ ▰</span></div>
+<div class="row contact"><svg width="17" height="20" viewBox="0 0 20 20" fill="none" stroke="white" stroke-width="2"><path d="M14 2l-8 8 8 8"/></svg><div class="avatar">А</div><b>Алиса<small>в сети</small></b><svg width="21" height="21" fill="none" stroke="white" stroke-width="1.7" viewBox="0 0 24 24"><path d="M5 3h4l2 5-3 2q2 4 6 6l2-3 5 2v4q0 3-5 2Q6 18 3 8 2 3 5 3Z"/></svg>⋮</div>
+<div class="chat">
+<div class="msg">Как там в горах? <time>18:40</time></div>
+<div class="msg mine picture">
+<svg viewBox="0 0 220 150"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#8064e5"/><stop offset=".47" stop-color="#f98eab"/><stop offset=".72" stop-color="#ffd18b"/><stop offset="1" stop-color="#bf82d8"/></linearGradient></defs><path fill="url(#sky)" d="M0 0h220v150H0z"/><circle cx="140" cy="59" r="24" fill="#ffebac"/><path fill="#e07d9b" d="M0 65L55 36l70 49 55-35 40 12v88H0Z"/><path fill="#9e5da6" d="M0 80L71 48l59 50 65-35 25 8v79H0Z"/><path fill="#5a3c93" d="M0 60l26 7 80 38 114-34v79H0Z"/><path fill="#c88ac6" d="M98 104l46-5 22 51H65Z"/><path fill="#fcad9f" d="M121 105l16 1-18 2 19 2-21 2 6 3-16 1Z"/><path fill="#312266" d="M0 70l27 12 46 36 47 32H0Zm220 4-38 22-13 19-42 35h93Z"/><path fill="#1b1647" d="M0 91l25 8 10-34 9 31h-4l8 18 27 16 14 20H0Zm220 5-18-5-3-24-8 36h3l-11 21-35 26h72Z"/><path d="M92 34q6-1 8 4 3-6 10-6m-35-7q5 0 7 3 2-4 6-4" fill="none" stroke="#442252" stroke-width="1.8"/></svg>
+<div>Смотри, какой закат!<time>18:41 ✓✓</time></div></div>
+<div class="msg">Вот бы сейчас туда 🧡<time>18:41</time></div>
+<div class="msg mine">Поехали в субботу?<time>18:42 ✓✓</time></div>
+</div></div>
+<div class="row music"><div class="play"><svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor"><path d="M10 6v16l13-8z"/></svg></div><div class="bars"><i style="height:8px"></i><i style="height:16px"></i><i style="height:11px"></i><i style="height:22px"></i><i style="height:14px"></i><i style="height:28px"></i><i style="height:32px"></i><i style="height:17px"></i><i style="height:23px"></i><i style="height:9px"></i><i style="height:13px"></i><i style="height:19px"></i><i style="height:30px"></i><i style="height:20px"></i><i style="height:14px"></i><i style="height:18px"></i><i style="height:7px"></i><i style="height:14px"></i><i style="height:28px"></i><i style="height:13px"></i><i style="height:20px"></i><i style="height:10px"></i><i style="height:15px"></i><i style="height:9px"></i></div><span>0:18</span></div>
+</div>
+</section>
+<section class="help" id="help"><h2>Установка и обновления</h2>
+<details><summary>Как установить Vexo на телефон?</summary><p>Нажмите «Скачать APK». Когда загрузка завершится, откройте Vexo-2.1.4.apk из папки «Загрузки» и нажмите «Установить». Если Android попросит разрешение на установку из браузера, проверьте источник файла перед подтверждением.</p></details>
+<details><summary>Как обновить приложение?</summary><p>В Vexo 2.1.4 откройте «Настройки» и выберите «Обновления Vexo». Также можно скачать последнюю версию со <a href="https://github.com/messengervexo/vexo-releases/releases/latest">страницы релизов на GitHub</a> и установить её поверх текущей.</p></details>
+<details><summary>Как проверить скачанный файл?</summary><p>Сравните SHA-256 вашего APK с контрольной суммой версии 2.1.4. Если значения различаются, не устанавливайте файл.<code>3d0c6cfccb7e76d3523cc2e193d83f5b4983db6f4b777d58a6156cd005690dac</code></p></details>
+</section>
+</main>
+<footer><strong>Vexo · Android</strong><a href="https://github.com/messengervexo/vexo-releases/releases/latest" rel="noopener noreferrer" target="_blank">Релизы на GitHub</a></footer>
+</body>
+</html>
